@@ -13,7 +13,10 @@ description: |
   Las fechas de una subtarea no tienen que estar dentro de las de su principal.
   La creación y las comprobaciones de la principal comparten una transacción.
 
-  Las propiedades desconocidas se rechazan. No hay envío de correos implementado.
+  Las propiedades desconocidas se rechazan. Si se indica un recordatorio,
+  se guarda su programación junto con la tarea. El servidor lo enviará por
+  correo si tiene los recordatorios habilitados y Gmail configurado; la
+  respuesta confirma el guardado, no el envío.
 required:
   - name
 properties:

@@ -33,10 +33,13 @@ export class CookieWriter {
 }
 
 @Injectable()
-export class CookieWriterPipe implements PipeTransform<unknown, CookieWriter> {
+export class CookieWriterPipe implements PipeTransform<
+  { response: unknown },
+  CookieWriter
+> {
   constructor(private readonly adapterHost: HttpAdapterHost) {}
 
-  transform(response: unknown): CookieWriter {
+  transform({ response }: { response: unknown }): CookieWriter {
     return new CookieWriter(this.adapterHost.httpAdapter, response);
   }
 }
