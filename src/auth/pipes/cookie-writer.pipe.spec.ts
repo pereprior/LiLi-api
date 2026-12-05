@@ -39,7 +39,7 @@ describe('CookieWriterPipe', () => {
       'sets a $reason cookie on the response with the requested lifetime and browser attributes',
       ({ name, secure }) => {
         const response = {};
-        const writer = pipe.transform(response);
+        const writer = pipe.transform({ response });
 
         writer.set(name, 'token', 60, secure);
 
@@ -68,7 +68,7 @@ describe('CookieWriterPipe', () => {
       'clears a $reason cookie on the response with matching browser attributes',
       ({ name, secure }) => {
         const response = {};
-        const writer = pipe.transform(response);
+        const writer = pipe.transform({ response });
 
         writer.clear(name, secure);
 
